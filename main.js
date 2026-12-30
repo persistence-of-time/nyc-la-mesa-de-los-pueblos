@@ -6,38 +6,77 @@ menuToggle.addEventListener('click', () => {
   pg1.classList.toggle('active')
 });
 
-// slideshow cotrols 
+// Slideshow
 
-const next = document.getElementById("next");
-const prev = document.getElementById("prev");
-const slider = document.querySelector(".slider");
-const img = document.querySelectorAll(".slider img");
+document.querySelectorAll(".container.slides").forEach((slideshow) => {
 
-let index = 0;
-let width = img[index].clientWidth;
+  const slider = slideshow.querySelector(".slider");
+  const images = slider.querySelectorAll("img");
+  const next = slideshow.querySelector(".next");
+  const prev = slideshow.querySelector(".prev");
 
-next.addEventListener("click", () => {
-  index++;
+  // Locate the caption container immediately
+  // following this slideshow.
 
-  slider.style.transform = `translate(${-index * (width + 10)}px)`;
+  const captionContainer = slideshow.nextElementSibling;
 
-  if (index === img.length -1) {
-    next.classList.add("disable");
-  } else {
-    prev.classList.remove("disable")
+  const captions = captionContainer?.matches(".slide-captions")
+    ? captionContainer.querySelectorAll(".caption")
+    : [];
+
+  let index = 0;
+
+  if (!images.length) return;
+
+  function updateSlideshow() {
+
+    // Move the slideshow.
+
+    slider.style.transform =
+      `translateX(-${index * 100}%)`;
+
+    // Update navigation buttons.
+
+    prev.disabled = index === 0;
+    next.disabled = index === images.length - 1;
+
+    // Identify the caption for the current image.
+
+    const captionIndex = Number(images[index].dataset.caption);
+
+    // Display the corresponding caption.
+
+    captions.forEach((caption, i) => {
+      caption.hidden = i !== captionIndex;
+    });
+
   }
+
+  // Next photograph.
+
+  next.addEventListener("click", () => {
+
+    if (index < images.length - 1) {
+      index++;
+      updateSlideshow();
+    }
+
+  });
+
+  // Previous photograph.
+
+  prev.addEventListener("click", () => {
+
+    if (index > 0) {
+      index--;
+      updateSlideshow();
+    }
+
+  });
+
+  // Initialize slideshow.
+
+  updateSlideshow();
+
 });
 
-prev.addEventListener("click", () => {
-  index--;
-
-  slider.style.transform = `translate(${-index * (width + 10)}px)`;
-
-  if (index === 0) {
-    prev.classList.add("disable");
-  } else {
-    next.classList.remove("disable");
-  }
-});
-
-prev.classList.add("disable")

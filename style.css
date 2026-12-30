@@ -351,42 +351,105 @@ h1{
 }
 
 /* Slideshow */
+
 .slider {
   display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  align-items: center;
   transition: transform 1s ease;
 }
 
 .slider img {
+  flex: 0 0 100%;
+  width: 100%;
   max-width: 100%;
+  height: auto;
+  margin: 0;
+  display: block;
+  object-fit: contain;
   border-radius: 11px;
-  margin-right: 10px;
 }
 
-#next,
-#prev {
+/* Slideshow navigation buttons */
+
+.slides .next,
+.slides .prev {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
   width: 50px;
   height: 50px;
-  top: 50%;
-  position: absolute;
-  transform: translate(-5%, -50%);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
   cursor: pointer;
+  z-index: 10;
   filter: drop-shadow(3px 5px 2px rgb(0 0 0 / 0.3));
-
 }
 
-#prev {
+/* Navigation icons */
+
+.slides .next img,
+.slides .prev img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+
+/* Navigation positioning */
+
+.slides .prev {
   left: 5%;
 }
 
-#next {
+.slides .next {
   right: 5%;
 }
 
-#next.disable,
-#prev.disable {
+/* Disabled navigation buttons */
+
+.slides .next:disabled,
+.slides .prev:disabled {
   pointer-events: none;
   opacity: 0.5;
 }
+
+/* Keyboard navigation focus */
+
+.slides button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+/* Slideshow captions */
+
+.slide-captions .caption[hidden] {
+  display: none;
+}
+
+/* Mobile slideshow adjustments */
+
+@media (max-width: 680px) {
+  .slides .next,
+  .slides .prev {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .slider {
+    transition: none;
+  }
+}
+
+
 /*********************************************************************
   YOUR TABLET/DESKTOP STYLES GO HERE
 *********************************************************************/
